@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import MapSection from '../components/MapSection.astro';
+import { getCollection } from 'astro:content';
+
+const allProducts = await getCollection('products');
+---
+
+<Layout title="Beranda" description="UMKM Maju - Menyediakan produk lokal berkualitas terbaik.">
+	<Navbar />
+	
+	<main>
+		<Hero />
+		
+		<section id="products" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Produk Unggulan</h2>
+                    <p class="mt-4 text-xl text-gray-500">Pilihan terbaik dari kami untuk Anda.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {allProducts.map((product) => (
+                        <div class="h-full">
+                            <ProductCard 
+                                title={product.data.title}
+                                price={product.data.price}
+                                description={product.data.description}
+                                image={product.data.image}
+                            />
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <MapSection />
+	</main>
+
+	<Footer />
+    
+    <!-- WhatsApp Widget using the exact number requested or placeholder -->
+    <WhatsAppFloat phoneNumber="6281234567890" message="Halo, saya mau pesan produk dari website." />
+</Layout>

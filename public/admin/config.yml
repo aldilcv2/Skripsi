@@ -1,0 +1,30 @@
+# Backend Configuration
+# Ketika di Localhost, kita gunakan local_backend: true agar bisa edit file lokal langsung.
+# Untuk Production (GitHub Pages), biasanya perlu setup OAuth lagi.
+backend:
+  name: git-gateway
+  branch: main
+
+# Mengaktifkan Local Backend supaya bisa dicoba di run dev (http://localhost:4321/admin)
+local_backend:
+  url: http://localhost:8095/api/v1
+
+# Tempat menyimpan gambar yang diupload via Admin
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# Definisi Konten
+collections:
+  - name: "products"
+    label: "Produk"
+    folder: "src/content/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Nama Produk", name: "title", widget: "string"}
+      - {label: "Harga", name: "price", widget: "string", hint: "Contoh: Rp 50.000"}
+      - {label: "Deskripsi Singkat", name: "description", widget: "text"}
+      - {label: "Gambar Produk", name: "image", widget: "image"}
+      - {label: "Kategori", name: "category", widget: "select", options: ["Makanan", "Minuman", "Kesehatan", "Kerajinan", "Lainnya"]}
+      - {label: "Produk Unggulan?", name: "featured", widget: "boolean", default: false}
+      - {label: "Deskripsi Lengkap (Isi Halaman)", name: "body", widget: "markdown"}
